@@ -276,6 +276,8 @@ if test "${INPUT_DESTROY:=false}" = 'true'; then
 	if test "${INPUT_REMOVE_R53_RECORD_FROM_STATE:=false}" = 'true'; then
 		: Removing Route53 A record from state
 		terraform state rm aws_route53_record.default || :
+		: Removing ACM validation record from state
+		terraform state rm 'module.ecs_service.module.route-53.module.acm.aws_route53_record.validation[0]' || :
 	fi
 	
 	terraform destroy \
